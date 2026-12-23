@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLASS_BLOCK — IxD / Typography Token Sheet</title>
+  <style>
+    /* =====================================================================
+       CLASS_BLOCK DESIGN TOKENS
+       Single-file baseline: zero external fonts, zero JS required.
+       ===================================================================== */
+    :root {
+      /* Surfaces */
+      --cb-canvas: #0f1419;
+      --cb-grid-line: rgba(148, 163, 184, 0.08);
+      --cb-surface: #182028;
+      --cb-surface-tab: #1f2933;
+      --cb-plaque-bg: rgba(15, 20, 25, 0.35);
+
+      /* Ink / Text */
+      --cb-ink-primary: #e5eaf0;
+      --cb-ink-secondary: #9aa6b2;
+      --cb-ink-tab: #b8c2cc;
+      --cb-ink-meta: #6e7b88;
+
+      /* Borders & Rules */
+      --cb-border-w: 1px;
+      --cb-border-color: rgba(168, 181, 196, 0.34);
+      --cb-border-strong: rgba(203, 213, 225, 0.58);
+      --cb-radius-card: 6px;
+      --cb-radius-tab: 5px;
+      --cb-radius-plaque: 2px;
+
+      /* Font Stacks */
+      --cb-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      --cb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", monospace;
+
+      /* Type Scale */
+      --cb-text-tab: 0.75rem;        /* 12px */
+      --cb-text-hero: 2.125rem;      /* 34px */
+      --cb-text-sub: 0.9375rem;      /* 15px */
+      --cb-text-spec: 0.75rem;       /* 12px */
+
+      /* Font Weights */
+      --cb-weight-tab: 500;
+      --cb-weight-hero: 800;
+      --cb-weight-sub: 500;
+
+      /* Line Heights */
+      --cb-lh-tab: 1;
+      --cb-lh-hero: 1.05;
+      --cb-lh-sub: 1.2;
+
+      /* Letter-Spacing (Tracking) */
+      --cb-track-tab: 0.08em;        /* SCREAMING_SNAKE_CASE tab */
+      --cb-track-hero: 0.14em;       /* Wide optical kerning for SECRET */
+      --cb-track-sub: 0.22em;        /* Loose telemetry tracking for GROUP 1 */
+
+      /* Spacing */
+      --cb-pad-card-x: 1.75rem;
+      --cb-pad-card-y: 2rem;
+      --cb-pad-plaque-x: 1.5rem;
+      --cb-pad-plaque-y: 0.875rem;
+      --cb-gap-plaque: 0.375rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 2rem;
+      font-family: var(--cb-font-sans);
+      color: var(--cb-ink-primary);
+      background-color: var(--cb-canvas);
+      background-image:
+        linear-gradient(var(--cb-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--cb-grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: grid;
+      place-items: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    /* ---------- Component: CLASS_BLOCK Card ---------- */
+    .cb-card-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cb-tab {
+      font-family: var(--cb-font-mono);
+      font-size: var(--cb-text-tab);
+      font-weight: var(--cb-weight-tab);
+      line-height: var(--cb-lh-tab);
+      letter-spacing: var(--cb-track-tab);
+      text-transform: uppercase;
+      color: var(--cb-ink-tab);
+      background: var(--cb-surface-tab);
+      border: var(--cb-border-w) solid var(--cb-border-color);
+      border-bottom: none;
+      border-radius: var(--cb-radius-tab) var(--cb-radius-tab) 0 0;
+      padding: 0.5rem 1rem;
+      position: relative;
+      z-index: 2;
+      margin-bottom: calc(var(--cb-border-w) * -1);
+    }
+
+    .cb-card {
+      width: 100%;
+      background: var(--cb-surface);
+      border: var(--cb-border-w) solid var(--cb-border-color);
+      border-radius: 0 var(--cb-radius-card) var(--cb-radius-card) var(--cb-radius-card);
+      padding: var(--cb-pad-card-y) var(--cb-pad-card-x);
+      display: grid;
+      place-items: center;
+    }
+
+    .cb-plaque {
+      background: var(--cb-plaque-bg);
+      border: var(--cb-border-w) solid var(--cb-border-strong);
+      border-radius: var(--cb-radius-plaque);
+      padding: var(--cb-pad-plaque-y) var(--cb-pad-plaque-x);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--cb-gap-plaque);
+    }
+
+    .cb-hero {
+      font-family: var(--cb-font-sans);
+      font-size: var(--cb-text-hero);
+      font-weight: var(--cb-weight-hero);
+      line-height: var(--cb-lh-hero);
+      letter-spacing: var(--cb-track-hero);
+      /* Compensate trailing letter-spacing for true visual centering */
+      text-indent: var(--cb-track-hero);
+      text-transform: uppercase;
+      color: var(--cb-ink-primary);
+    }
+
+    .cb-sub {
+      font-family: var(--cb-font-sans);
+      font-size: var(--cb-text-sub);
+      font-weight: var(--cb-weight-sub);
+      line-height: var(--cb-lh-sub);
+      letter-spacing: var(--cb-track-sub);
+      text-indent: var(--cb-track-sub);
+      text-transform: uppercase;
+      color: var(--cb-ink-secondary);
+    }
+
+    /* ---------- Token Reference Table ---------- */
+    .spec-panel {
+      background: var(--cb-surface);
+      border: var(--cb-border-w) solid var(--cb-border-color);
+      border-radius: var(--cb-radius-card);
+      overflow-x: auto;
+    }
+
+    .spec-panel table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--cb-font-mono);
+      font-size: var(--cb-text-spec);
+    }
+
+    .spec-panel th,
+    .spec-panel td {
+      text-align: left;
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      white-space: nowrap;
+    }
+
+    .spec-panel th {
+      color: var(--cb-ink-meta);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--cb-surface-tab);
+    }
+
+    .spec-panel tr:last-child td {
+      border-bottom: none;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      vertical-align: -1px;
+      margin-right: 0.45rem;
+    }
+
+    .tok {
+      color: var(--cb-ink-primary);
+    }
+
+    .val {
+      color: var(--cb-ink-secondary);
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <!-- Live Component -->
+    <section class="cb-card-wrap" aria-label="CLASS_BLOCK preview">
+      <div class="cb-tab">CLASS_BLOCK</div>
+      <div class="cb-card">
+        <div class="cb-plaque">
+          <div class="cb-hero">SECRET</div>
+          <div class="cb-sub">GROUP 1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Token Spec Table -->
+    <section class="spec-panel" aria-label="Typography and border tokens">
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Value</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tok">--cb-text-tab</td>
+            <td class="val">0.75rem (12px)</td>
+            <td class="val">Card folder tab label</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-track-tab</td>
+            <td class="val">0.08em</td>
+            <td class="val">SCREAMING_SNAKE_CASE tracking</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-text-hero</td>
+            <td class="val">2.125rem (34px) / 800</td>
+            <td class="val">Primary classification mark</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-track-hero</td>
+            <td class="val">0.14em</td>
+            <td class="val">Wide stem clearance for SECRET</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-text-sub</td>
+            <td class="val">0.9375rem (15px) / 500</td>
+            <td class="val">Secondary handling line</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-track-sub</td>
+            <td class="val">0.22em</td>
+            <td class="val">Telemetry spacing for GROUP 1</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-border-w</td>
+            <td class="val">1px</td>
+            <td class="val">Uniform hairline stroke</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-border-color</td>
+            <td class="val"><span class="swatch" style="background: rgba(168,181,196,0.34)"></span>rgba(168, 181, 196, 0.34)</td>
+            <td class="val">Outer card &amp; tab frame</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-border-strong</td>
+            <td class="val"><span class="swatch" style="background: rgba(203,213,225,0.58)"></span>rgba(203, 213, 225, 0.58)</td>
+            <td class="val">Inner stamp plaque border</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-ink-primary</td>
+            <td class="val"><span class="swatch" style="background: #e5eaf0"></span>#e5eaf0</td>
+            <td class="val">Hero text luminance</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-ink-secondary</td>
+            <td class="val"><span class="swatch" style="background: #9aa6b2"></span>#9aa6b2</td>
+            <td class="val">Muted sub-label fill</td>
+          </tr>
+          <tr>
+            <td class="tok">--cb-surface</td>
+            <td class="val"><span class="swatch" style="background: #182028"></span>#182028</td>
+            <td class="val">Card body slate fill</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
